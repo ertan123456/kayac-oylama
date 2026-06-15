@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAYAÇ · Görsel Oylama · Scorpions 7672</title>
+  <meta name="description" content="KAYAÇ görsel yükleme ve canlı oylama platformu — Scorpions 7672" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="/logo.png" alt="Scorpions 7672 logosu" class="logo" />
+      <div class="header-text">
+        <h1>KAYAÇ</h1>
+        <p class="subtitle">Görsel Yükleme &amp; Canlı Oylama</p>
+      </div>
+      <div class="team-badge">
+        <span class="team-name">SCORPIONS</span>
+        <span class="team-no">#7672</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Yukleme -->
+    <section class="card upload-card">
+      <h2><span class="dot"></span> Görsel Yükle</h2>
+      <p class="muted">İsmini ve okulunu yaz, görselini yükle. Yarışmaya katılsın!</p>
+      <form id="uploadForm" autocomplete="off">
+        <div class="row">
+          <label>
+            İsim
+            <input type="text" name="name" id="name" maxlength="60" required placeholder="Ad Soyad" />
+          </label>
+          <label>
+            Okul
+            <input type="text" name="school" id="school" maxlength="80" required placeholder="Okul adı" />
+          </label>
+        </div>
+
+        <label class="file-drop" id="fileDrop">
+          <input type="file" name="image" id="image" accept="image/png,image/jpeg,image/webp,image/gif" required hidden />
+          <div class="file-drop-inner">
+            <span class="file-icon">⬆</span>
+            <span id="fileLabel">Görsel seç veya buraya sürükle</span>
+            <small class="muted">JPG · PNG · WEBP · GIF — en fazla 8 MB</small>
+          </div>
+          <img id="preview" class="preview" alt="Önizleme" hidden />
+        </label>
+
+        <button type="submit" class="btn btn-primary" id="uploadBtn">Yükle</button>
+        <p class="form-msg" id="uploadMsg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Canli siralama -->
+    <section class="card leaderboard-card">
+      <div class="lb-head">
+        <h2><span class="live-dot"></span> Canlı Sıralama</h2>
+        <span class="total-pill" id="totalVotes">0 oy</span>
+      </div>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <p class="muted empty-hint" id="emptyHint" hidden>Henüz görsel yok. İlk yükleyen sen ol!</p>
+    </section>
+  </main>
+
+  <!-- Galeri / oylama -->
+  <section class="container gallery-section">
+    <div class="card">
+      <div class="lb-head">
+        <h2>Görseller</h2>
+        <span class="vote-status" id="voteStatus"></span>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <img src="/logo.png" alt="" class="footer-logo" />
+    <p>KAYAÇ projesi · <strong>Scorpions #7672</strong> robotik takımı tarafından yürütülmektedir.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: kayac-oylama
+    runtime: node
+    plan: starter            # kalici disk + 7/24 acik (uykuya gecmez)
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: kayac-data       # kalici disk: gorseller + veritabani burada
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.2"
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: COOKIE_SECRET
+        generateValue: true  # Render rastgele gizli deger uretir
